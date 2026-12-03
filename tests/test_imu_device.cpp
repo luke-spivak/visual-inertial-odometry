@@ -1,4 +1,4 @@
-#include "imu_device.h"
+#include "sensors/imu_device.h"
 
 #include <cstdlib>
 #include <filesystem>

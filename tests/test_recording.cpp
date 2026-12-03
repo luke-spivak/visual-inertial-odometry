@@ -1,6 +1,6 @@
 #include "iio_fixture.h"
-#include "openvins_runner/feature_snapshot.h"
-#include "recording.h"
+#include "estimator/openvins_runner/feature_snapshot.h"
+#include "recording/recording.h"
 #include <condition_variable>
 #include <iostream>
 #include <mutex>

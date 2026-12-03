@@ -1,5 +1,5 @@
 // Bounded recording handoff with checked disk writes and explicit incomplete-recording reports.
-#include "recording.h"
+#include "recording/recording.h"
 #include <condition_variable>
 #include <deque>
 #include <fstream>

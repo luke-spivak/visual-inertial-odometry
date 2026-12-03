@@ -1,9 +1,9 @@
-#include "camera_capture.h"
-#include "camera_queue.h"
-#include "flight_application.h"
+#include "camera/camera_capture.h"
+#include "camera/camera_queue.h"
+#include "flight/flight_application.h"
 #include "iio_fixture.h"
-#include "mavlink_link.h"
-#include "session_store.h"
+#include "mavlink/mavlink_link.h"
+#include "recording/session_store.h"
 
 #include <atomic>
 #include <csignal>

@@ -1,8 +1,8 @@
 #pragma once
 
-#include "flight_session.h"
-#include "frames.h"
-#include "serial_port.h"
+#include "flight/flight_session.h"
+#include "estimator/frames.h"
+#include "mavlink/serial_port.h"
 
 #include <ardupilotmega/mavlink.h>
 

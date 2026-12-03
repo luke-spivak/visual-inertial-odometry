@@ -7,16 +7,23 @@ ArduPilot owns motor control and flight failsafes.
 
 | Files | Responsibility |
 |---|---|
-| `flight_main.cpp` | Load one configuration, install signal handlers, start the application. |
-| `flight_application.*` | Coordinate capture, estimator workers, controller communication, and recovery. |
-| `imu_device.*` | Configure and own IIO sensor buffers; restore them on shutdown. |
-| `libcamera_source.cpp`, `camera_capture.*` | Own camera buffers, timestamps, and exposure selection. |
-| `openvins_runner/sensor_runner.cpp` | Feed timestamped camera/IMU data into OpenVINS. |
-| `estimate.*`, `frames.*` | Define estimator/interface measurements and coordinate conversions. |
-| `mavlink_link.*`, `serial_port.*` | Encode MAVLink and service the nonblocking UART. |
-| `flight_session.*`, `session_store.*` | Enforce alignment/publication policy and persist reset counters. |
-| `recording.*` | Write recordings through a bounded asynchronous queue. |
-| `flight_config.*`, `config/` | Validate aircraft settings and retain sensor calibration. |
+| `flight/flight_main.cpp` | Load one configuration, install signal handlers, start the application. |
+| `flight/flight_application.*` | Coordinate capture, estimator workers, controller communication, and recovery. |
+| `sensors/imu_device.*` | Configure and own IIO sensor buffers; restore them on shutdown. |
+| `camera/` | Own camera buffers, timestamps, exposure selection, and the capture interface. |
+| `estimator/estimator_runner.h`, `estimator/openvins_runner/` | Define the estimator interface and feed timestamped camera/IMU data into OpenVINS. |
+| `estimator/estimate.*`, `estimator/frames.*` | Define estimator/interface measurements and coordinate conversions. |
+| `mavlink/` | Encode MAVLink and service the nonblocking UART. |
+| `flight/flight_session.*`, `recording/session_store.*` | Enforce alignment/publication policy and persist reset counters. |
+| `recording/recording.*` | Write recordings through a bounded asynchronous queue. |
+| `flight/flight_config.*`, `config/` | Validate aircraft settings and retain sensor calibration. |
+| `missions/` | Store example flight missions. |
+| `deployment/vio@.service` | Define the systemd service for an installed release. |
+| `CMakeLists.txt`, `cmake/` | Define build targets and the pinned MAVLink dependency. |
+
+Project headers use paths relative to `src/`, such as
+`#include "estimator/estimate.h"`. Build targets and executable output paths are
+unchanged by the source directory layout.
 
 ```text
 IIO IMU ──────┐

@@ -1,6 +1,6 @@
 #pragma once
 
-#include "camera_source.h"
+#include "camera/camera_source.h"
 #include <condition_variable>
 #include <deque>
 #include <exception>

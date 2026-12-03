@@ -1,7 +1,7 @@
-#include "flight_application.h"
-#include "camera_capture.h"
-#include "mavlink_link.h"
-#include "session_store.h"
+#include "flight/flight_application.h"
+#include "camera/camera_capture.h"
+#include "mavlink/mavlink_link.h"
+#include "recording/session_store.h"
 
 #include <cmath>
 #include <fstream>

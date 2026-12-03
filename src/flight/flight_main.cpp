@@ -1,5 +1,5 @@
 // Native capture/estimator application. Service cutover is a separate migration gate.
-#include "flight_application.h"
+#include "flight/flight_application.h"
 
 #include <csignal>
 #include <cstdlib>

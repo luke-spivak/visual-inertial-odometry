@@ -1,5 +1,5 @@
 // Compatibility entry point for the existing Python capture supervisor.
-#include "estimator_runner.h"
+#include "estimator/estimator_runner.h"
 
 #include <csignal>
 #include <fstream>

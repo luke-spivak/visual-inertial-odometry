@@ -7,9 +7,9 @@ control and failsafes; systemd owns application startup and process restart.
 
 ## Progress and gates
 
-1. **Implemented: estimate contract and frame conversion.** `src/estimate.*`
+1. **Implemented: estimate contract and frame conversion.** `src/estimator/estimate.*`
    defines monotonic timestamps, estimator-session identity, initialized state,
-   and numeric/freshness validation. `src/frames.*` converts immutable-by-contract
+   and numeric/freshness validation. `src/estimator/frames.*` converts immutable-by-contract
    estimate snapshots to ArduPilot measurements and computes stationary IMU
    acceleration. Calibration is an input, not a compiled aircraft constant.
    This library is used by the new native application and tested independently.
@@ -21,7 +21,7 @@ control and failsafes; systemd owns application startup and process restart.
    wired into the native executable; the deployed service still uses Python.
    Physical flight use remains gated on hardware checks. Never run two publishers against the FC.
 3. **Implemented, hardware validation pending: native application integration.**
-   `flight_main.cpp` / `flight_application.*` own startup, capture, and recovery.
+   `src/flight/flight_main.cpp` / `src/flight/flight_application.*` own startup, capture, and recovery.
    `imu_device.*` discovers/configures IIO and disables owned buffers on failure.
    `session_store.*` owns the application lock and durable reset-counter reservations. OpenVINS runs in-process through `estimator_runner.h`,
    handing copied snapshots to the MAVLink loop. Linux ARM64 builds and simulated
@@ -166,8 +166,8 @@ The resulting executable takes one argument: the path to `flight.json`. It retai
 the same configuration schema, including the legacy `estimator_binary` field for
 Python compatibility; native capture does not launch that binary. It requires a
 positive freshness limit and a filter cutoff below 45% of the configured 416 Hz
-IIO rate. The old standalone `src/openvins_runner` build still produces `vio_live`
-through a compatibility entry point. `vio@.service` now targets the native application; the installed Pi service has
+IIO rate. The standalone `src/estimator/openvins_runner` build still produces `vio_live`
+through a compatibility entry point. `src/deployment/vio@.service` now targets the native application; the installed Pi service has
 not yet been switched.
 
 ## Native lifecycle and remaining gates

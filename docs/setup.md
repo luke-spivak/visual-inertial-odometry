@@ -62,7 +62,7 @@ checks. Never run two UART publishers. The service runs with root access for IIO
 After validation, install the unit on the Pi:
 
 ```sh
-sudo install -m 644 src/vio@.service /etc/systemd/system/vio@.service
+sudo install -m 644 src/deployment/vio@.service /etc/systemd/system/vio@.service
 sudo systemctl daemon-reload
 sudo systemctl enable vio@"$USER"
 sudo systemctl start vio@"$USER"

@@ -1,8 +1,8 @@
 #pragma once
 
-#include "estimator_runner.h"
-#include "flight_config.h"
-#include "serial_port.h"
+#include "estimator/estimator_runner.h"
+#include "flight/flight_config.h"
+#include "mavlink/serial_port.h"
 #include <functional>
 
 namespace vio {

@@ -26,15 +26,15 @@ add_definitions(-DENABLE_ARUCO_TAGS=0)
 
 if(NOT TARGET vio_recording)
     find_package(Threads REQUIRED)
-    add_library(vio_recording ../recording.cpp)
-    target_include_directories(vio_recording PUBLIC ${CMAKE_CURRENT_SOURCE_DIR}/..)
+    add_library(vio_recording ../../recording/recording.cpp)
+    target_include_directories(vio_recording PUBLIC ${CMAKE_CURRENT_SOURCE_DIR}/../..)
     target_link_libraries(vio_recording PUBLIC Threads::Threads)
 endif()
 add_library(vio_openvins sensor_runner.cpp)
 add_executable(vio_live legacy_main.cpp)
 target_link_libraries(vio_live PRIVATE vio_openvins)
 target_include_directories(vio_openvins PUBLIC
-    ${CMAKE_CURRENT_SOURCE_DIR}/..
+    ${CMAKE_CURRENT_SOURCE_DIR}/../..
     ${OV_SRC}/ov_core/src ${OV_SRC}/ov_init/src ${OV_SRC}/ov_msckf/src
     ${EIGEN3_INCLUDE_DIR} ${OpenCV_INCLUDE_DIRS} ${CERES_INCLUDE_DIRS})
 target_link_libraries(vio_openvins PUBLIC vio_recording ${OV_LIB} ${OpenCV_LIBRARIES}

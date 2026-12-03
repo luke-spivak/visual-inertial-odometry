@@ -1,6 +1,6 @@
 // Own the calibrated raw camera and copy completed buffers into a bounded frame queue.
-#include "camera_capture.h"
-#include "camera_queue.h"
+#include "camera/camera_capture.h"
+#include "camera/camera_queue.h"
 
 #include <libcamera/libcamera.h>
 #include <linux/dma-buf.h>

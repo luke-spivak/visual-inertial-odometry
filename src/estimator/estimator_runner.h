@@ -1,9 +1,9 @@
 #pragma once
 
-#include "camera_source.h"
-#include "estimate.h"
-#include "imu_device.h"
-#include "recording.h"
+#include "camera/camera_source.h"
+#include "estimator/estimate.h"
+#include "sensors/imu_device.h"
+#include "recording/recording.h"
 #include <atomic>
 #include <filesystem>
 #include <memory>

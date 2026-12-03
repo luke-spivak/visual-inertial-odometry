@@ -1,7 +1,7 @@
 #pragma once
 
-#include "camera_source.h"
-#include "flight_config.h"
+#include "camera/camera_source.h"
+#include "flight/flight_config.h"
 #include <functional>
 
 namespace vio {

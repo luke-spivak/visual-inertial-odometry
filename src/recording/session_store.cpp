@@ -1,5 +1,5 @@
 // Exclusive runtime ownership and persistent MAVLink reset counters.
-#include "session_store.h"
+#include "recording/session_store.h"
 #include <cerrno>
 #include <fcntl.h>
 #include <fstream>

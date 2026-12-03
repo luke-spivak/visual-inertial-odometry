@@ -1,5 +1,5 @@
 // Exposure selection and raw-frame validation, independent of the camera driver.
-#include "camera_capture.h"
+#include "camera/camera_capture.h"
 
 #include <algorithm>
 #include <cmath>

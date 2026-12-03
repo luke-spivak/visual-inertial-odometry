@@ -28,7 +28,7 @@
 
 #include "core/VioManager.h"
 #include "core/VioManagerOptions.h"
-#include "estimator_runner.h"
+#include "estimator/estimator_runner.h"
 #include "feature_snapshot.h"
 #include "state/State.h"
 #include "track/TrackBase.h"

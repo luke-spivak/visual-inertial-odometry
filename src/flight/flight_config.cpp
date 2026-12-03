@@ -1,4 +1,4 @@
-#include "flight_config.h"
+#include "flight/flight_config.h"
 
 #include <cmath>
 #include <fstream>
